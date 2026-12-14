@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAPSAID : facture électronique, logiciels de gestion et IA à Ouagadougou</title>
+<meta name="claude:search" content="Site vitrine d'une société de services informatiques de Ouagadougou : facture électronique certifiée, logiciels de gestion sur Odoo, formation et projets d'intelligence artificielle. On y estime l'amende encourue avec un calculateur et on demande un audit par WhatsApp. Page claire sur fond indigo, avec une bande à motif tissé.">
+<meta name="description" content="TAPSAID met la facturation des entreprises du Burkina en conformité, adapte Odoo à leur métier et forme leurs équipes à l'IA. Ouagadougou.">
+<meta property="og:title" content="TAPSAID, Ouagadougou">
+<meta property="og:description" content="Facture électronique certifiée, logiciels métier sur Odoo, formations et projets IA.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="cadre entete">
+    <a class="marque" href="#">TAPSAID</a>
+    <nav aria-label="Sections">
+      <a href="#facture">Facture électronique</a>
+      <a href="#metiers">Logiciels métier</a>
+      <a href="#formation">Formation IA</a>
+      <a href="diaspora.html">Construire au pays</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="tissage" role="presentation"></div>
+  <div class="cadre accroche">
+    <h1>Votre gestion en règle, et l'IA au travail.</h1>
+    <p class="chapo">TAPSAID, à Ouagadougou, met votre facturation en conformité avec la DGI, adapte Odoo à votre métier et forme vos équipes à l'IA. Un seul interlocuteur, un prix écrit avant de commencer, un suivi sur WhatsApp.</p>
+    <div class="actions">
+      <a class="bouton plein" href="https://wa.me/22671424244?text=Bonjour%20TAPSAID%2C%20je%20souhaite%20%C3%A9changer%20sur%20un%20besoin%20de%20mon%20entreprise.">Écrire sur WhatsApp</a>
+      <a class="bouton trait" href="https://tapfac.tapsaid.com/audit">Demander l'audit de conformité</a>
+    </div>
+  </div>
+</header>
+
+<a class="bandeau-lien" href="diaspora.html"><span class="cadre" style="display:block">Vous vivez hors du Burkina et voulez construire au pays ? Voir notre offre diaspora</span></a>
+<main class="cadre">
+  <section id="facture" class="offre" aria-labelledby="t-facture">
+    <h2 id="t-facture">Facture électronique certifiée</h2>
+    <div class="corps">
+      <p>Toutes les entreprises assujetties doivent émettre des factures certifiées par la DGI. Une facture non conforme expose à <strong>100 000 FCFA d'amende</strong>, et votre client ne peut plus en déduire la TVA.</p>
+      <form class="calcul" onsubmit="return false">
+        <label for="nb-factures">Combien de factures émettez-vous par mois ?</label>
+        <input id="nb-factures" type="number" min="1" step="1" inputmode="numeric" placeholder="par exemple 120">
+        <output for="nb-factures" aria-live="polite" id="exposition">Saisissez un nombre pour voir l'amende maximale à laquelle un mois de factures non conformes vous expose.</output>
+        <a class="bouton plein" id="lien-audit" href="https://wa.me/22671424244?text=Bonjour%2C%20je%20souhaite%20l%27audit%20de%20conformit%C3%A9%20facture%20%C3%A9lectronique.">Demander l'audit sur WhatsApp</a>
+      </form>
+      <script>
+      (function(){
+        var champ=document.getElementById('nb-factures'), sortie=document.getElementById('exposition'), lien=document.getElementById('lien-audit');
+        var fmt=function(n){return n.toLocaleString('fr-FR').replace(/ /g,' ')};
+        champ.addEventListener('input',function(){
+          var n=Math.floor(Number(champ.value));
+          if(!(n>0)){sortie.textContent="Saisissez un nombre de factures supérieur à zéro.";return;}
+          sortie.textContent="Jusqu'à "+fmt(n*100000)+" FCFA d'amende pour un seul mois de factures non conformes. L'audit coûte 200 000 FCFA.";
+          lien.href="https://wa.me/22671424244?text="+encodeURIComponent("Bonjour, j'émets environ "+n+" factures par mois. Je souhaite l'audit de conformité facture électronique.");
+        });
+      })();
+      </script>
+      <h3>L'audit de conformité</h3>
+      <p>Nous vérifions vos factures et votre logiciel actuel, puis nous vous remettons un plan de passage clair : ce qui manque, ce qui est à changer, dans quel ordre. <span class="prix">200 000 FCFA HT.</span></p>
+      <h3>TapFac, notre système de facturation en ligne</h3>
+      <span class="etat">Homologation DGI en cours : dossier déposé, 32 tests sur 32 validés sur un MCF réel.</span>
+      <p>TapFac fonctionne dans le navigateur et se connecte à votre boîtier MCF. Il gère les 16 groupes de taxation et les rapports Z, X et A. Abonnements à partir de 25 000 FCFA par mois. <a href="https://tapfac.tapsaid.com">Découvrir TapFac</a></p>
+    </div>
+  </section>
+
+  <section id="metiers" class="offre" aria-labelledby="t-metiers">
+    <h2 id="t-metiers">Des logiciels déjà faits pour votre métier</h2>
+    <div class="corps">
+      <p>Nous avons construit sur Odoo des outils pour des métiers précis du Burkina. Chacun intègre la facture électronique. Démonstration sur rendez-vous, sur vos propres données.</p>
+      <ul class="liste-metiers">
+        <li><strong>Stations-service</strong>Opérations de piste, approvisionnement, prix réglementés, cartes carburant, clients professionnels avec leur portail, paie et HSSE.</li>
+        <li><strong>Quincailleries et dépôts de matériaux</strong>Stock, ventes et facturation, en abonnement mensuel, sans frais d'entrée.</li>
+        <li><strong>Sociétés de gardiennage</strong>Rondes contrôlées par QR code et position GPS, incidents signalés depuis le terrain, rapports pour vos clients.</li>
+        <li><strong>Maintenance des bâtiments</strong>Demandes d'intervention, bons de travail, contrôles avec seuils, comptes rendus signés, maintenance préventive planifiée.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="formation" class="offre" aria-labelledby="t-formation">
+    <h2 id="t-formation">Former vos équipes à l'IA</h2>
+    <div class="corps">
+      <p>Des formations courtes, sur vos vrais dossiers. Déjà données en ligne à des participants de dix pays, et au régulateur des marchés publics du Mali. En ligne ou dans vos locaux.</p>
+      <div class="session">
+        <p><strong>L'IA au service de la fonction financière</strong></p>
+        <p>Samedis 20 et 27 février 2027, de 9 h à 12 h, en ligne. 12 places.</p>
+        <p>Analyse de balances, notes et rapports, préparation à la facture électronique. Une heure individuelle sur l'un de vos dossiers et un mois de suivi inclus.</p>
+        <p class="prix">250 000 FCFA HT, 200 000 FCFA avant le 31 janvier.</p>
+        <a class="bouton plein" href="https://wa.me/22671424244?text=Bonjour%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20formation%20IA%20des%2020%20et%2027%20f%C3%A9vrier.">Réserver ma place</a>
+      </div>
+      <p>Pour une session dans votre entreprise, sur le thème de votre choix, écrivez-nous.</p>
+    </div>
+  </section>
+
+  <section id="ia" class="offre" aria-labelledby="t-ia">
+    <h2 id="t-ia">L'IA sur mesure</h2>
+    <div class="corps">
+      <p>Nous partons d'un cas concret et d'un essai court avant tout engagement. Deux projets que nous avons conçus :</p>
+      <ul>
+        <li>un assistant vocal en français pour les véhicules importés dont l'interface est restée en chinois ;</li>
+        <li>le tri et l'orientation automatiques du courrier entrant d'une administration.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="offre" aria-labelledby="t-methode">
+    <h2 id="t-methode">Comment nous travaillons</h2>
+    <div class="corps">
+      <ol class="etapes">
+        <li>Un échange de 20 minutes, par téléphone ou WhatsApp, pour comprendre votre besoin.</li>
+        <li>Une proposition écrite : périmètre, délai, prix ferme.</li>
+        <li>Une livraison par étapes. Chaque étape est payée quand vous l'avez validée.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="tissage" role="presentation"></div>
+  <div class="cadre">
+    <div>
+      <h2>Nous écrire</h2>
+      <p>WhatsApp et téléphone : <a href="https://wa.me/22671424244">+226 71 42 42 44</a><br>
+      Courriel : <a href="mailto:tapsaid@gmail.com">tapsaid@gmail.com</a><br>
+      Lot 20, parcelle 24, section YA, secteur 29, Ouagadougou</p>
+    </div>
+    <div class="legal">
+      <p>TAPSAID S.A.R.L., société à responsabilité limitée unipersonnelle au capital de 1 000 000 FCFA.<br>
+      RCCM BF-OUA-01-2026-813-01556, IFU 00299332G.<br>
+      10 BP 330 Ouagadougou 10, Burkina Faso.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
